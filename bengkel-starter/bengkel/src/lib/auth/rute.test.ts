@@ -47,13 +47,23 @@ describe("tujuanAman", () => {
   });
 
   it("menolak open redirect dan fallback ke /onboarding", () => {
-    expect(tujuanAman("//evil.com", requestUrl)).toBe("/onboarding");
-    expect(tujuanAman("/\\evil.com", requestUrl)).toBe("/onboarding");
-    expect(tujuanAman("/\t/evil.com", requestUrl)).toBe("/onboarding");
-    expect(tujuanAman("https://evil.com", requestUrl)).toBe("/onboarding");
-    expect(tujuanAman("https://bengkel.contoh/onboarding", requestUrl)).toBe(
-      "/onboarding",
-    );
-    expect(tujuanAman(null, requestUrl)).toBe("/onboarding");
+    const originAsal = new URL(requestUrl).origin;
+    const inputJahat: (string | null)[] = [
+      "//evil.com",
+      "/\\evil.com",
+      "/\t/evil.com",
+      "/.//evil.com",
+      "/..//evil.com",
+      "/%2e//evil.com",
+      "https://evil.com",
+      "https://bengkel.contoh/onboarding",
+      null,
+    ];
+
+    for (const x of inputJahat) {
+      const tujuan = tujuanAman(x, requestUrl);
+      expect(tujuan).toBe("/onboarding");
+      expect(new URL(tujuan, requestUrl).origin).toBe(originAsal);
+    }
   });
 });

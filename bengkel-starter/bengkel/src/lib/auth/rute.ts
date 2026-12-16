@@ -32,6 +32,7 @@ export function tujuanAman(
     const asal = new URL(requestUrl);
     const hasil = new URL(next, asal);
     if (hasil.origin !== asal.origin) return TUJUAN_DEFAULT;
+    if (hasil.pathname.startsWith("//")) return TUJUAN_DEFAULT;
     return `${hasil.pathname}${hasil.search}${hasil.hash}`;
   } catch {
     return TUJUAN_DEFAULT;
