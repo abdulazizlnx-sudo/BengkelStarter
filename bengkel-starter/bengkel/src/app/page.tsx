@@ -14,10 +14,20 @@ export default async function Home() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/masuk");
 
-  const { data, error } = await supabase.from("bengkel").select("nama").maybeSingle();
+  const { data, error } = await supabase
+    .from("bengkel")
+    .select("id, nama")
+    .maybeSingle();
   if (error) throw error;
-  const bengkel = data as { nama: string } | null;
+  const bengkel = data as { id: string; nama: string } | null;
   if (!bengkel) redirect("/onboarding");
+
+  const { count, error: errCount } = await supabase
+    .from("perlu_diingatkan")
+    .select("servis_id", { count: "exact", head: true })
+    .eq("bengkel_id", bengkel.id);
+  if (errCount) throw errCount;
+  const jumlahPengingat = count ?? 0;
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-6 px-6 py-10">
@@ -27,6 +37,14 @@ export default async function Home() {
       </div>
 
       <div className="flex flex-col gap-3">
+        <Link
+          href="/pengingat"
+          className="flex h-14 w-full items-center justify-center rounded-xl bg-emerald-700 text-base font-semibold text-white"
+        >
+          {jumlahPengingat > 0
+            ? `Perlu Diingatkan (${jumlahPengingat})`
+            : "Perlu Diingatkan"}
+        </Link>
         <Link
           href="/servis/baru"
           className="flex h-14 w-full items-center justify-center rounded-xl bg-neutral-900 text-base font-semibold text-white"
