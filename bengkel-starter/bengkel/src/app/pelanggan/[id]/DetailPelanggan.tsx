@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { STATUS_AWAL, type StatusForm } from "@/lib/auth/status";
 import {
@@ -125,7 +126,12 @@ function KartuKendaraan({
     <li className="rounded-2xl border border-neutral-200 p-4">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-base font-bold text-neutral-900">{motor.plat}</p>
+          <Link
+            href={`/motor/${motor.id}`}
+            className="text-base font-bold text-neutral-900 underline"
+          >
+            {motor.plat}
+          </Link>
           <p className="text-sm text-neutral-600">
             {motor.model ?? "Tanpa keterangan model"}
           </p>
@@ -150,6 +156,15 @@ function KartuKendaraan({
           </div>
         )}
       </div>
+
+      {mode === "tampil" && (
+        <Link
+          href={`/servis/baru?kendaraan=${motor.id}`}
+          className="mt-3 flex h-14 w-full items-center justify-center rounded-xl bg-neutral-900 text-base font-semibold text-white"
+        >
+          Input servis
+        </Link>
+      )}
 
       {mode === "ubah" && (
         <FormUbahKendaraan

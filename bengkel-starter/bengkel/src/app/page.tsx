@@ -28,6 +28,12 @@ export default async function Home() {
 
       <div className="flex flex-col gap-3">
         <Link
+          href="/servis/baru"
+          className="flex h-14 w-full items-center justify-center rounded-xl bg-neutral-900 text-base font-semibold text-white"
+        >
+          Input Servis
+        </Link>
+        <Link
           href="/pelanggan"
           className="flex h-14 w-full items-center justify-center rounded-xl bg-neutral-900 text-base font-semibold text-white"
         >
