@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import DaftarServiceWorker from "./DaftarServiceWorker";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id">
       <body className="min-h-dvh bg-white text-neutral-900 antialiased">
+        <DaftarServiceWorker />
         {children}
       </body>
     </html>

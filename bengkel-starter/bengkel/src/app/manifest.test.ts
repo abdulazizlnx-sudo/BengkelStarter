@@ -70,4 +70,18 @@ describe("PWA manifest dan ikon", () => {
     expect(fs.existsSync(appleIconPath)).toBe(true);
     expect(bacaUkuranPng(appleIconPath)).toEqual({ width: 180, height: 180 });
   });
+
+  it("memiliki service worker minimal /sw.js yang hanya meng-cache ikon statis", () => {
+    const swPath = path.join(publicDir, "sw.js");
+    expect(fs.existsSync(swPath)).toBe(true);
+
+    const sw = fs.readFileSync(swPath, "utf8");
+    expect(sw).toContain('addEventListener("install"');
+    expect(sw).toContain('addEventListener("activate"');
+    expect(sw).toContain('addEventListener("fetch"');
+    expect(sw).toContain("/icons/icon-192x192.png");
+    expect(sw).toContain("/icons/icon-512x512.png");
+    expect(sw).toContain("/icons/icon-maskable-512x512.png");
+    expect(sw).toContain("/apple-touch-icon.png");
+  });
 });
