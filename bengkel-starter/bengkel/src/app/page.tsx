@@ -1,5 +1,6 @@
 ﻿export const instant = false;
 
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { keluar } from "@/lib/auth/actions";
@@ -25,9 +26,12 @@ export default async function Home() {
         <h1 className="text-2xl font-bold">{bengkel.nama}</h1>
       </div>
 
-      <p className="text-neutral-600">
-        Fitur pengingat servis segera hadir di sini.
-      </p>
+      <Link
+        href="/pelanggan"
+        className="flex h-14 w-full items-center justify-center rounded-xl bg-neutral-900 text-base font-semibold text-white"
+      >
+        Pelanggan &amp; Motor
+      </Link>
 
       <form action={keluar}>
         <button
