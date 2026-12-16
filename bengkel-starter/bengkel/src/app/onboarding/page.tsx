@@ -13,7 +13,8 @@ export default async function HalamanOnboarding() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/masuk");
 
-  const { data } = await supabase.from("bengkel").select("id").maybeSingle();
+  const { data, error } = await supabase.from("bengkel").select("id").maybeSingle();
+  if (error) throw error;
   if (data as { id: string } | null) redirect("/");
 
   return (

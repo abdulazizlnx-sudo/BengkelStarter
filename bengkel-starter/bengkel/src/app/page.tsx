@@ -13,7 +13,8 @@ export default async function Home() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/masuk");
 
-  const { data } = await supabase.from("bengkel").select("nama").maybeSingle();
+  const { data, error } = await supabase.from("bengkel").select("nama").maybeSingle();
+  if (error) throw error;
   const bengkel = data as { nama: string } | null;
   if (!bengkel) redirect("/onboarding");
 
