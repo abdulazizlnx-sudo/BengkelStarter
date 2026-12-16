@@ -3,7 +3,7 @@
 Urut dari atas. Satu tiket, satu branch.
 
 - [x] T1 Setup Next.js, Tailwind, Supabase client, CI (lint, typecheck, test), deploy kosong
-- [ ] T2 Jalankan schema.sql di Supabase, login, onboarding bengkel
+- [x] T2 Jalankan schema.sql di Supabase, login, onboarding bengkel
 - [ ] T3 CRUD pelanggan dan kendaraan (normalisasi HP dan plat)
 - [ ] T4 Jenis servis (isi default, interval bisa diubah)
 - [ ] T5 Input servis dan riwayat per plat
