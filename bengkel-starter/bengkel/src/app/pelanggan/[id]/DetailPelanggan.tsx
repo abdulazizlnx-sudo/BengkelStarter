@@ -13,6 +13,10 @@ import type {
   KendaraanItem,
   PelangganDenganKendaraan,
 } from "@/lib/pelanggan/data";
+import {
+  MAKS_MODEL_KENDARAAN,
+  MAKS_NAMA_PELANGGAN,
+} from "@/lib/pelanggan/validasi";
 
 function FormUbahKendaraan({
   pelangganId,
@@ -64,6 +68,7 @@ function FormUbahKendaraan({
           value={model}
           onChange={(e) => setModel(e.target.value)}
           placeholder="Honda Beat"
+          maxLength={MAKS_MODEL_KENDARAAN}
           className="h-12 rounded-xl border border-neutral-300 px-3 text-base font-normal"
         />
       </label>
@@ -250,6 +255,7 @@ export default function DetailPelanggan({
               type="text"
               value={nama}
               onChange={(e) => setNama(e.target.value)}
+              maxLength={MAKS_NAMA_PELANGGAN}
               required
               className="h-14 rounded-xl border border-neutral-300 px-4 text-base font-normal"
             />
@@ -374,6 +380,7 @@ export default function DetailPelanggan({
               value={modelBaru}
               onChange={(e) => setModelBaru(e.target.value)}
               placeholder="Yamaha NMAX"
+              maxLength={MAKS_MODEL_KENDARAAN}
               className="h-12 rounded-xl border border-neutral-300 px-3 text-base font-normal"
             />
           </label>

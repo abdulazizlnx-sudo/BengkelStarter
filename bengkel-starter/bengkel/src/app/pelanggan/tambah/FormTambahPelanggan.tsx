@@ -3,6 +3,10 @@
 import { useActionState, useState } from "react";
 import { STATUS_AWAL } from "@/lib/auth/status";
 import { tambahPelanggan } from "@/lib/pelanggan/actions";
+import {
+  MAKS_MODEL_KENDARAAN,
+  MAKS_NAMA_PELANGGAN,
+} from "@/lib/pelanggan/validasi";
 
 export default function FormTambahPelanggan() {
   const [status, aksi, sedangProses] = useActionState(
@@ -25,6 +29,7 @@ export default function FormTambahPelanggan() {
           value={nama}
           onChange={(e) => setNama(e.target.value)}
           placeholder="Budi Santoso"
+          maxLength={MAKS_NAMA_PELANGGAN}
           required
           className="h-14 rounded-xl border border-neutral-300 px-4 text-base font-normal"
         />
@@ -89,6 +94,7 @@ export default function FormTambahPelanggan() {
               value={model}
               onChange={(e) => setModel(e.target.value)}
               placeholder="Honda Beat"
+              maxLength={MAKS_MODEL_KENDARAAN}
               className="h-14 rounded-xl border border-neutral-300 px-4 text-base font-normal"
             />
           </label>

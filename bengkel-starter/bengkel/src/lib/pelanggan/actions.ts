@@ -69,11 +69,19 @@ export async function tambahPelanggan(
   });
 
   if (errKendaraan) {
-    await supabase
+    const { data: terhapus, error: errHapus } = await supabase
       .from("pelanggan")
       .delete()
       .eq("id", pelangganBaru.id)
-      .eq("bengkel_id", bengkel.id);
+      .eq("bengkel_id", bengkel.id)
+      .select("id");
+    if (errHapus || !adaBarisTerdampak(terhapus)) {
+      return {
+        galat:
+          "Pelanggan tersimpan tapi motor gagal. Buka daftar pelanggan lalu tambah motornya.",
+        pesan: null,
+      };
+    }
     return {
       galat: pesanGalatKendaraan(errKendaraan, hasilKendaraan.data.plat, "simpan"),
       pesan: null,
