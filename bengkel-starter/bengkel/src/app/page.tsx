@@ -26,12 +26,20 @@ export default async function Home() {
         <h1 className="text-2xl font-bold">{bengkel.nama}</h1>
       </div>
 
-      <Link
-        href="/pelanggan"
-        className="flex h-14 w-full items-center justify-center rounded-xl bg-neutral-900 text-base font-semibold text-white"
-      >
-        Pelanggan &amp; Motor
-      </Link>
+      <div className="flex flex-col gap-3">
+        <Link
+          href="/pelanggan"
+          className="flex h-14 w-full items-center justify-center rounded-xl bg-neutral-900 text-base font-semibold text-white"
+        >
+          Pelanggan &amp; Motor
+        </Link>
+        <Link
+          href="/jenis-servis"
+          className="flex h-14 w-full items-center justify-center rounded-xl bg-neutral-900 text-base font-semibold text-white"
+        >
+          Jenis Servis
+        </Link>
+      </div>
 
       <form action={keluar}>
         <button
