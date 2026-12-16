@@ -30,6 +30,19 @@ end $$;
 select harus_gagal(format('insert into pelanggan (bengkel_id,nama,no_hp) values (%L,''x'',''628444444444'')', :'a'));
 select harus_gagal(format('insert into kendaraan (bengkel_id,pelanggan_id,plat) values (%L,%L,''B9999ZZ'')', :'b', :'p'));
 select harus_gagal(format('insert into pengingat (bengkel_id,servis_id) values (%L,%L)', :'b', :'s'));
+select set_config('test.a', :'a', false), set_config('test.j', :'j', false);
+do $$ declare n int; begin
+  assert (select count(*) from jenis_servis where bengkel_id = current_setting('test.a')::uuid) = 0, 'B melihat jenis_servis A';
+  assert (select count(*) from jenis_servis where id = current_setting('test.j')::uuid) = 0, 'B melihat jenis_servis id A';
+  update jenis_servis set interval_hari = 1 where bengkel_id = current_setting('test.a')::uuid;
+  get diagnostics n = row_count; assert n = 0, 'B mengubah jenis_servis A';
+  update jenis_servis set interval_hari = 1 where id = current_setting('test.j')::uuid;
+  get diagnostics n = row_count; assert n = 0, 'B mengubah jenis_servis id A';
+end $$;
+select harus_gagal(format('insert into jenis_servis (bengkel_id,nama,interval_hari) values (%L,''Tune up'',30)', :'a'));
+insert into pelanggan (bengkel_id, nama, no_hp) values (:'b', 'Pelanggan B', '628444444444') returning id as pb \gset
+insert into kendaraan (bengkel_id, pelanggan_id, plat) values (:'b', :'pb', 'B8888BB') returning id as kb \gset
+select harus_gagal(format('insert into servis (bengkel_id,kendaraan_id,jenis_id,tanggal,tanggal_berikutnya) values (%L,%L,%L,current_date,current_date + 30)', :'b', :'kb', :'j'));
 
 set test.uid = '00000000-0000-0000-0000-00000000000a';
 insert into pengingat (bengkel_id, servis_id) values (:'a', :'s');
