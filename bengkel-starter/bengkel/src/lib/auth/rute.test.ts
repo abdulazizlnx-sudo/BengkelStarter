@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alihkanRute, rutePublik } from "./rute";
+import { alihkanRute, rutePublik, tujuanAman } from "./rute";
 
 describe("rutePublik", () => {
   it("menganggap halaman masuk, daftar, dan auth sebagai publik", () => {
@@ -35,5 +35,25 @@ describe("alihkanRute", () => {
   it("membiarkan pengguna yang sudah login mengakses halaman lain", () => {
     expect(alihkanRute("/", true)).toBeNull();
     expect(alihkanRute("/onboarding", true)).toBeNull();
+  });
+});
+
+describe("tujuanAman", () => {
+  const requestUrl = "https://bengkel.contoh/auth/konfirmasi";
+
+  it("menerima path lokal yang aman", () => {
+    expect(tujuanAman("/onboarding", requestUrl)).toBe("/onboarding");
+    expect(tujuanAman("/?tab=ringkas", requestUrl)).toBe("/?tab=ringkas");
+  });
+
+  it("menolak open redirect dan fallback ke /onboarding", () => {
+    expect(tujuanAman("//evil.com", requestUrl)).toBe("/onboarding");
+    expect(tujuanAman("/\\evil.com", requestUrl)).toBe("/onboarding");
+    expect(tujuanAman("/\t/evil.com", requestUrl)).toBe("/onboarding");
+    expect(tujuanAman("https://evil.com", requestUrl)).toBe("/onboarding");
+    expect(tujuanAman("https://bengkel.contoh/onboarding", requestUrl)).toBe(
+      "/onboarding",
+    );
+    expect(tujuanAman(null, requestUrl)).toBe("/onboarding");
   });
 });
