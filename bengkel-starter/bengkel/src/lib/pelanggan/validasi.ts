@@ -19,12 +19,21 @@ export type InputKendaraan = {
   model: string | null;
 };
 
+export const MAKS_NAMA_PELANGGAN = 100;
+export const MAKS_MODEL_KENDARAAN = 50;
+
 export function validasiInputPelanggan(formData: FormData):
   | { ok: true; data: InputPelanggan }
   | { ok: false; galat: string } {
   const nama = String(formData.get("nama") ?? "").trim();
   if (!nama) {
     return { ok: false, galat: "Nama pelanggan wajib diisi." };
+  }
+  if (nama.length > MAKS_NAMA_PELANGGAN) {
+    return {
+      ok: false,
+      galat: `Nama pelanggan maksimal ${MAKS_NAMA_PELANGGAN} karakter.`,
+    };
   }
 
   const no_hp = normalisasiNoWa(String(formData.get("no_hp") ?? ""));
@@ -51,6 +60,12 @@ export function validasiInputKendaraan(formData: FormData):
   }
 
   const modelMentah = String(formData.get("model") ?? "").trim();
+  if (modelMentah.length > MAKS_MODEL_KENDARAAN) {
+    return {
+      ok: false,
+      galat: `Merk / model maksimal ${MAKS_MODEL_KENDARAAN} karakter.`,
+    };
+  }
   const model = modelMentah.length > 0 ? modelMentah : null;
 
   return { ok: true, data: { plat, model } };
