@@ -63,6 +63,12 @@ export default async function Home() {
         >
           Jenis Servis
         </Link>
+        <Link
+          href="/rekap"
+          className="flex h-14 w-full items-center justify-center rounded-xl bg-neutral-900 text-base font-semibold text-white"
+        >
+          Rekap Hari Ini
+        </Link>
       </div>
 
       <form action={keluar}>
